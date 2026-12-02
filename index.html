@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a0b10">
-<title>عيد ميلاد سعيد حوراء 🤍</title>
+<title>عيد ميلاد سعيد يا حوراء 🤍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -51,11 +51,12 @@ p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
 
 /* paper video */
 .stage{perspective:900px;width:min(86vw,340px)}
-.paper{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px var(--line);transform-style:preserve-3d;transition:transform .15s;animation:bob 6s ease-in-out infinite}
+.paper{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px var(--line)}
 @keyframes bob{50%{translate:0 -10px}}
 .paper video{display:block;width:100%;aspect-ratio:1080/1552;object-fit:cover;background:#000}
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,11,16,.35);cursor:pointer;transition:opacity .4s}
 .play span{width:76px;height:76px;border-radius:50%;background:rgba(245,233,220,.92);display:grid;place-items:center;color:#2a1019;font-size:30px;padding-right:0;animation:beat 1.6s infinite}
+.snd{position:absolute;bottom:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,233,220,.9);font-size:20px;cursor:pointer}
 .paper.go .play{opacity:0;pointer-events:none}
 
 /* games */
@@ -86,8 +87,9 @@ p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 #theater{position:fixed;inset:0;z-index:90;background:#000;display:none;align-items:center;justify-content:center}
 #theater.on{display:flex}
-#theater video{width:100%;height:100%;object-fit:contain}
-#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,3,6,.82)}
+#theater{width:100vw;height:100vh;height:100dvh}
+#theater video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#end{z-index:2;position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,3,6,.82)}
 #end.on{display:flex}
 </style>
 </head>
@@ -114,6 +116,7 @@ p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
   <h2>ورقة كتبتها إلج</h2>
   <div class="stage" id="stage"><div class="paper" id="paper">
     <video id="vp" src="paper.MP4" playsinline preload="auto"></video>
+    <button class="snd" id="snd" style="display:none">🔊</button>
     <div class="play" id="pl"><span>▶</span></div></div></div>
   <button class="btn" id="n2">كملي ←</button>
 </section>
@@ -179,21 +182,22 @@ function rs(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}
 const fx=$("#fx"),fc=fx.getContext("2d");rs();addEventListener("resize",rs);
 for(let i=0;i<26;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14,v:.2+Math.random()*.5,p:Math.random()*6,a:.08+Math.random()*.16});
 function hp(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y-s*.3,x-s,y-s*.3,x-s,y+s*.3);c.bezierCurveTo(x-s,y+s*.8,x,y+s*1.1,x,y+s*1.4);c.bezierCurveTo(x,y+s*1.1,x+s,y+s*.8,x+s,y+s*.3);c.bezierCurveTo(x+s,y-s*.3,x,y-s*.3,x,y+s*.3);c.fill()}
-let F=[];
+let F=[],lite=false;
 function burst(x,y,n=40,heart=true){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*6;
   F.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.14,l:1,h:heart&&Math.random()<.5,s:5+Math.random()*7,c:["#d9b26f","#d4607a","#f5e9dc","#ffb441"][i%4]})}}
-function loop(t){bc.clearRect(0,0,W,H);
+function loop(t){if(lite){F=[];fc.clearRect(0,0,W,H);return requestAnimationFrame(loop)}
+  bc.clearRect(0,0,W,H);
   P.forEach(p=>{p.y-=p.v;if(p.y<-30){p.y=H+30;p.x=Math.random()*W}bc.fillStyle=`rgba(212,96,122,${p.a})`;hp(bc,p.x+Math.sin(t/1500+p.p)*18,p.y,p.s)});
   fc.clearRect(0,0,W,H);
   F=F.filter(f=>f.l>0);F.forEach(f=>{f.vy+=f.g;f.x+=f.vx;f.y+=f.vy;f.l-=.012;fc.globalAlpha=Math.max(f.l,0);fc.fillStyle=f.c;
     f.h?hp(fc,f.x,f.y,f.s*.7):fc.fillRect(f.x,f.y,f.s,f.s*.6)});fc.globalAlpha=1;
   requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,7));
+addEventListener("pointerdown",e=>{if(!lite)burst(e.clientX,e.clientY,7)});
 
 /* فتح */
 let audioUnlocked=false;
-function unlock(){if(audioUnlocked)return;audioUnlocked=true;const v=$("#vq");v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{})}
+function unlock(){if(audioUnlocked)return;audioUnlocked=true;const v=$("#vq");v.volume=1;v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{})}
 $("#open").onclick=e=>{unlock();burst(e.clientX,e.clientY,60);setTimeout(()=>go(1),700)};
 
 /* الشموع */
@@ -205,12 +209,13 @@ $("#n1").onclick=()=>go(2);
 
 /* فيديو الورقة + ميلان ثلاثي الأبعاد */
 const paper=$("#paper"),vp=$("#vp");
-$("#pl").onclick=e=>{paper.classList.add("go");vp.play();burst(e.clientX,e.clientY,40)};
+$("#pl").onclick=e=>{paper.classList.add("go");vp.muted=false;vp.volume=1;vp.play().catch(()=>{vp.muted=true;vp.play();$("#snd").textContent="🔇"});$("#snd").style.display="block";burst(e.clientX,e.clientY,20)};
+$("#snd").onclick=e=>{e.stopPropagation();vp.muted=!vp.muted;if(!vp.muted)vp.volume=1;e.target.textContent=vp.muted?"🔇":"🔊"};
 vp.onclick=()=>vp.paused?vp.play():vp.pause();
+vp.addEventListener("play",()=>{lite=true});vp.addEventListener("pause",()=>{lite=false});
 function tilt(e){const r=paper.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5),y=((e.clientY-r.top)/r.height-.5);
   paper.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`}
-$("#stage").addEventListener("pointermove",tilt);
-$("#stage").addEventListener("pointerleave",()=>paper.style.transform="");
+
 $("#n2").onclick=()=>{vp.pause();go(3)};
 
 /* الألعاب */
@@ -219,7 +224,7 @@ $$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.cla
 /* 1 اصطياد القلوب */
 let score=0,time=20,run=null,spawn=null;
 $("#st").onclick=()=>{clearInterval(run);clearInterval(spawn);score=0;time=20;$("#sc").textContent=0;$("#tm").textContent=20;$("#arena").innerHTML="";$("#st").textContent="دا يلعب…";
-  spawn=setInterval(()=>{const h=document.createElement("button");h.className="fh";h.textContent=["❤️","💖","❤️‍🔥","💝"][Math.random()*4|0];
+  spawn=setInterval(()=>{const h=document.createElement("button");h.className="fh";h.textContent=["❤️","💖","🌹","💝"][Math.random()*4|0];
     h.style.left=Math.random()*85+"%";h.style.animationDuration=(2+Math.random()*1.8)+"s";
     h.onpointerdown=e=>{e.stopPropagation();score++;$("#sc").textContent=score;burst(e.clientX,e.clientY,10);h.remove()};
     h.onanimationend=()=>h.remove();$("#arena").appendChild(h)},430);
