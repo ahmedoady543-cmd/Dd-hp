@@ -113,7 +113,7 @@ p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
 <section class="step" id="s2">
   <h2>ورقة كتبتها إلج</h2>
   <div class="stage" id="stage"><div class="paper" id="paper">
-    <video id="vp" src="paper.mp4" playsinline preload="auto"></video>
+    <video id="vp" src="paper.MP4" playsinline preload="auto"></video>
     <div class="play" id="pl"><span>▶</span></div></div></div>
   <button class="btn" id="n2">كملي ←</button>
 </section>
@@ -146,7 +146,7 @@ p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
 </section>
 
 <div class="banner" id="bn"><div class="ph"></div><div><strong>اقلبي الهاتف</strong><small>دوري الشاشة بشكل أفقي حتى يبدأ</small></div></div>
-<div id="theater"><video id="vq" src="poem.mp4" playsinline preload="auto"></video>
+<div id="theater"><video id="vq" src="poem.MP4" playsinline preload="auto"></video>
   <div id="end"><h1>عيد ميلاد سعيد</h1><p id="endp">وكل سنة وأنتِ بقلبي</p><div class="row"><button class="btn" id="rp">إعادة</button><button class="btn ghost" id="cl">رجوع</button></div></div></div>
 
 <script>
@@ -219,7 +219,7 @@ $$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.cla
 /* 1 اصطياد القلوب */
 let score=0,time=20,run=null,spawn=null;
 $("#st").onclick=()=>{clearInterval(run);clearInterval(spawn);score=0;time=20;$("#sc").textContent=0;$("#tm").textContent=20;$("#arena").innerHTML="";$("#st").textContent="دا يلعب…";
-  spawn=setInterval(()=>{const h=document.createElement("button");h.className="fh";h.textContent=["❤️","💖","🌹","💝"][Math.random()*4|0];
+  spawn=setInterval(()=>{const h=document.createElement("button");h.className="fh";h.textContent=["❤️","💖","❤️‍🔥","💝"][Math.random()*4|0];
     h.style.left=Math.random()*85+"%";h.style.animationDuration=(2+Math.random()*1.8)+"s";
     h.onpointerdown=e=>{e.stopPropagation();score++;$("#sc").textContent=score;burst(e.clientX,e.clientY,10);h.remove()};
     h.onanimationend=()=>h.remove();$("#arena").appendChild(h)},430);
